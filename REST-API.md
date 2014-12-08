@@ -1,7 +1,6 @@
 #REST API
 The most common way to interact with MSViz backend is via the REST API. The full documentation is described by swagger under http://youhost/docs/index.html. Nevertheless, here are the main command, given that your server is in development mode.
 
-## Load data
 ### Sequences
 ####Load a fasta file
 
@@ -11,7 +10,7 @@ The most common way to interact with MSViz backend is via the REST API. The full
          http://localhost:9000/sequence/fasta
 
 ####List all sources
-All the tags corresponding to the load call.
+All the source tags (from the `source` argument in the load call).
 
     curl http://localhost:9000/sequence/list-sources
 
@@ -24,7 +23,7 @@ All the tags corresponding to the load call.
          http://localhost:9000/exp/msrun
 
 
-#### deleting a run
-All the data related to a run can be deleted by the url
+#### Delete a run
+All experimental data related to a run *mascot-test*  can be deleted by the url:
 
     curl -X DELETE http://localhost:9000/exp/msrun/mascot-test
