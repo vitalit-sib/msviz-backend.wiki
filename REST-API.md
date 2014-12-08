@@ -3,19 +3,26 @@ The most common way to interact with MSViz backend is via the REST API. The full
 
 ## Load data
 ### Sequences
-Load a fasta file
+####Load a fasta file
 
-    curl -X POST --form source=M_100 --form fasta=@test/resources/M_100.fasta  http://localhost:9000/sequence/fasta
+    curl -X POST                                   \
+         --form source=M_100                       \
+         --form fasta=@test/resources/M_100.fasta  \
+         http://localhost:9000/sequence/fasta
 
-
-### Experimental data
-#### loading an mgf file as a run
-
-    curl -X POST --form mgf=@test/resources/F001644.mgf --run-id=mascot-test http://localhost:9000/exp/msrun
-
-####list all sources
+####List all sources
+All the tags corresponding to the load call.
 
     curl http://localhost:9000/sequence/list-sources
+
+### Experimental data
+#### Load an mgf file as a run
+
+    curl -X POST                                    \
+         --form mgf=@test/resources/F001644.mgf     \
+         --form run-id=mascot-test                  \
+         http://localhost:9000/exp/msrun
+
 
 #### deleting a run
 All the data related to a run can be deleted by the url
