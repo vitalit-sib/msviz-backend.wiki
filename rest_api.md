@@ -1,5 +1,6 @@
 #REST API
-The most common way to interact with MSViz backend is via the REST API. The full documentation is described by swagger under http://youhost/docs/index.html. Nevertheless, here are the main command, given that your server is in development mode.
+The most common way to interact with MSViz backend is via the REST API. The full documentation is described by swagger under http://YOUR_HOST/docs/index.html.
+Nevertheless, here are the main command, given that your server is in development mode.
 
 ### Sequences
 ####Load a fasta file
