@@ -19,7 +19,8 @@ We download the latest version from the web and load it locally
          $uniprot_url/current_release/knowledgebase/complete/uniprot_sprot.fasta.gz
     gunzip $loc_fasta.gz
 
-    #upload the sequence - loading takes less than a minute to store half a million sequences
+    #upload the sequence
+    #loading takes less than a minute to store 500k sequences on a laptop
     time curl -X POST                          \
               --form source=uniprot_sprot_$ver \
               --form fasta=@$loc_fasta         \
