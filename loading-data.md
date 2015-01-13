@@ -2,7 +2,8 @@ Let's assume we have a variable to the backend REST server
 
     ms_viz_url=http://localhost:9000
 
-# Loading the last uniprot_sprot sequence
+#Loading fasta sequence
+## The latest uniprot_sprot sequence
 We download the latest version from the web and load it locally
 
     uniprot_url="ftp://ftp.uniprot.org/pub/databases/uniprot"
@@ -21,7 +22,22 @@ We download the latest version from the web and load it locally
 
     #upload the sequence
     #loading takes less than a minute to store 500k sequences on a laptop
-    time curl -X POST                          \
-              --form source=uniprot_sprot_$ver \
-              --form fasta=@$loc_fasta         \
+    time curl -X POST                                \
+              --form source=uniprot_sprot_$ver.fasta \
+              --form fasta=@$loc_fasta               \
               $ms_viz_url/sequence/fasta
+
+## Any fasta
+Warning: the fasta_name must be unique among all the sources
+
+    time curl -X POST                                \
+              --form source=your_fasta_name          \
+              --form fasta=@your_fasta_file          \
+              $ms_viz_url/sequence/fasta
+
+
+#Loading identification results (mzIdent format)
+
+    curl -X POST --form searchId=test-a                                    \
+                 --form runId=M_100 --form mzid=@test/resources/M_100.mzid \
+                 $ms_viz_url/match/psms
