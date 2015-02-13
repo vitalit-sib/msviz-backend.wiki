@@ -3,17 +3,27 @@ The most common way to interact with MSViz backend is via the REST API. The full
 Nevertheless, here are the main command, given that your server is in development mode.
 
 ### Sequences
+
+There are two very close url: /sequences for command outching several entries at once (all of a source, for example) or /sequence for the one targeting more precisely an entry
+
 ####Load a fasta file
 
     curl -X POST                                   \
-         --form source=M_100                       \
-         --form fasta=@test/resources/M_100.fasta  \
-         http://localhost:9000/sequence/fasta
+         --data-binary=@test/resources/M_100.fasta  \
+         http://localhost:9000/sequences/M_100/fasta
 
 ####List all sources
 All the source tags (from the `source` argument in the load call).
 
-    curl http://localhost:9000/sequence/list-sources
+    curl http://localhost:9000/sequences/list-sources
+
+####Get a protein
+
+    curl http://localhost:9000/sequence/M_100/Q09666
+
+####Delete a whole source
+
+    curl -X DELETE http://localhost:9000/sequences/M_100
 
 ### Experimental data
 #### Load an mgf file as a run

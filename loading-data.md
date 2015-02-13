@@ -22,10 +22,9 @@ We download the latest version from the web and load it locally
 
     #upload the sequence
     #loading takes less than a minute to store 500k sequences on a laptop
-    time curl -X POST                                \
-              --form source=uniprot_sprot_$ver.fasta \
-              --form fasta=@$loc_fasta               \
-              $ms_viz_url/sequence/fasta
+    time curl -X POST                                                \
+              --data-binary=@$loc_fasta                              \
+              $ms_viz_url/sequences/uniprot_sprot_$ver.fasta/fasta
 
 ## Any fasta
 Warning: the fasta_name must be unique among all the sources
@@ -35,9 +34,15 @@ Warning: the fasta_name must be unique among all the sources
               --form fasta=@your_fasta_file          \
               $ms_viz_url/sequence/fasta
 
+#Loading a peaklist (MGF format)
+
+    curl -X POST --form runId=M_100                     \
+                 --form mgf=@test/resources/M_100.mgf   \
+                 $ms_viz_url/exp/msrun
 
 #Loading identification results (mzIdent format)
 
-    curl -X POST --form searchId=test-a                                    \
-                 --form runId=M_100 --form mzid=@test/resources/M_100.mzid \
+    curl -X POST --form searchId=test-a                 \
+                 --form runId=M_100                     \
+                 --form mzid=@test/resources/M_100.mzid \
                  $ms_viz_url/match/psms
