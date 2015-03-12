@@ -28,16 +28,18 @@ All the source tags (from the `source` argument in the load call).
 ### Experimental data
 #### Load an mgf file as a run
 
-    curl -X POST                                    \
-         --form mgf=@test/resources/F001644.mgf     \
-         --form run-id=mascot-test                  \
-         http://localhost:9000/exp/msrun
+    curl -X POST                                   \
+         --data-binary @test/resources/F001644.mgf  \
+         http://localhost:9000/exp/msrun/mascot:test
 
+#### List runs
+
+    curl http://localhost:9000/exp/msrun/list-runids
 
 #### Delete a run
 All experimental data related to a run *mascot-test*  can be deleted by the url:
 
-    curl -X DELETE http://localhost:9000/exp/msrun/mascot-test
+    curl -X DELETE http://localhost:9000/exp/msrun/mascot:test
 
 
 ### Matches
@@ -45,13 +47,13 @@ A match is the relation between a peptide and a spectrum (PSM), or two spectra (
 
 #### Load an mzid
 
-    curl -i -X POST --form mgf=@test/resources/M_100.mgf --form run-id=M_100 http://localhost:9000/exp/msrun
+    curl -i -X POST --data-binary @test/resources/M_100.mgf  http://localhost:9000/exp/msrun/M_100
 
 
 #### List all PSMs
 
-    curl http://localhost:9000/match/psms-by-runid/rafts1_123spectra | jq .
+    curl http://localhost:9000/match/psms/M_100 | jq .
 
 #### delete a list of psms
 
-    curl -X DELETE http://localhost:9000/match/rafts1_123spectra
+    curl -X DELETE http://localhost:9000/match/psms/M_100
