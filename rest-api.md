@@ -34,7 +34,7 @@ All the source tags (from the `source` argument in the load call).
 
 #### List runs
 
-    curl http://localhost:9000/exp/msrun/list-runids
+    curl http://localhost:9000/exp/msruns
 
 #### Delete a run
 All experimental data related to a run *mascot-test*  can be deleted by the url:
@@ -47,8 +47,11 @@ A match is the relation between a peptide and a spectrum (PSM), or two spectra (
 
 #### Load an mzid
 
-    curl -i -X POST --data-binary @test/resources/M_100.mgf  http://localhost:9000/exp/msrun/M_100
+    curl  -X POST --data-binary @test/resources/M_100.mzid  http://localhost:9000/match/psms/M_100
 
+#### List all searchids
+
+    curl http://localhost:9000/match/searches
 
 #### List all PSMs
 
