@@ -23,7 +23,7 @@ We download the latest version from the web and load it locally
     #upload the sequence
     #loading takes less than a minute to store 500k sequences on a laptop
     time curl -X POST                                                \
-              --data-binary=@$loc_fasta                              \
+              --data-binary @$loc_fasta                              \
               $ms_viz_url/sequences/uniprot_sprot_$ver.fasta/fasta
 
 ## Any fasta
