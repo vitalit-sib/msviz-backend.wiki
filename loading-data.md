@@ -30,9 +30,8 @@ We download the latest version from the web and load it locally
 Warning: the fasta_name must be unique among all the sources
 
     time curl -X POST                                \
-              --form source=your_fasta_name          \
-              --form fasta=@your_fasta_file          \
-              $ms_viz_url/sequence/fasta
+              --data-binary @your_fasta_file          \
+              $ms_viz_url/sequences/your_fasta_name/fasta
 
 #Loading a peaklist (MGF format)
 
