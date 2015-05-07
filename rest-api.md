@@ -47,7 +47,7 @@ A match is the relation between a peptide and a spectrum (PSM), or two spectra (
 
 #### Load an mzid
 
-    curl  -X POST --data-binary @test/resources/M_100.mzid  http://localhost:9000/match/psms/M_100
+    curl  -X POST --data-binary @test/resources/M_100.mzid  http://localhost:9000/search/M_100
 
 #### List all searchids
 
