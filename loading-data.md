@@ -41,7 +41,4 @@ Warning: the fasta_name must be unique among all the sources
 
 #Loading identification results (mzIdent format)
 
-    curl -X POST --form searchId=test-a                 \
-                 --form runId=M_100                     \
-                 --form mzid=@test/resources/M_100.mzid \
-                 $ms_viz_url/match/psms
+    curl -X POST --data-binary @M_100.mzid $ms_viz_url/search/M_100
