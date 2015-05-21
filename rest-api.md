@@ -63,4 +63,4 @@ A match is the relation between a peptide and a spectrum (PSM), or two spectra (
 
 #### List search info by searchID
 
-    curl http://localhost:9000/match/searchInfo/M_100
+    curl http://localhost:9000/search/M_100
