@@ -16,7 +16,7 @@ You can then either:
 
 Then, you can run the test. Edit the source code with your preferred editor (from vi to Intellij) etc. etc.
 
-### use IntelliJ
+### with IntelliJ
 
 1. `git clone https://github.com/vitalit-sib/msviz-backend.git` the project locally
 2. `./activator idea`
