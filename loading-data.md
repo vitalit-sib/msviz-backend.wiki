@@ -44,4 +44,5 @@ Warning: the fasta_name must be unique among all the sources
     curl -X POST --data-binary @M_100.mzid $ms_viz_url/search/M_100
 
 #Loading ms1 data (mzXML format)
-curl -X POST --data-binary @M_100.mzXML $ms_viz_url/exp/xic/M_100
+
+    curl -X POST --data-binary @M_100.mzXML $ms_viz_url/exp/xic/M_100
