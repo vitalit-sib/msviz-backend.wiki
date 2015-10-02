@@ -35,9 +35,8 @@ Warning: the fasta_name must be unique among all the sources
 
 #Loading a peaklist (MGF format)
 
-    curl -X POST --form runId=M_100                     \
-                 --form mgf=@test/resources/M_100.mgf   \
-                 $ms_viz_url/exp/msrun
+    curl -X POST --data-binary @M_100.mgf               \
+                 $ms_viz_url/exp/msrun/M_100
 
 #Loading identification results (mzIdent format)
 
